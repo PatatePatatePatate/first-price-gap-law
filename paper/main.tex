@@ -1,0 +1,131 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=2.6cm,vmargin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\eps}{\varepsilon}
+\title{Revenue loss of approximate correlated equilibria\\ in first-price auctions with unequal values}
+\author{Gueorgui Maissouradze}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent Agrawal (arXiv:2612.32572) showed that an $\eps$-approximate correlated equilibrium of a first-price auction with bid grid $1/k$ can lose revenue of order $\sqrt{\eps}$ against the second-highest value when the two highest values are equal, and asked for the rate as a function of the values. For two bidders with values $v_1\ge v_2$ I show that the worst loss is
+\[\int_0^{v_2}\min\Bigl(1,\frac{\eps(v_1+v_2)}{(v_1-b)(v_2-b)}\Bigr)\,db\]
+up to an additive error between $-3/k$ and $2/k$. If $v_1>v_2$ are fixed, this integral is $(1+o(1))\frac{v_1+v_2}{v_1-v_2}\,\eps\log(1/\eps)$ as $\eps\to0$, so a gap between the values brings the loss close to the linear rate conjectured by Ipsen and Skoulakis. The upper bound holds for any number of bidders. For every fixed value profile and a fine enough grid, the order of the loss is $\eps\log(1/\eps)$ if the highest value is unique and $\eps^{(t-1)/t}$ if $t\ge2$ bidders share it. The results for two bidders are also proved in Lean.
+\end{abstract}
+
+\section{Setting and results}
+The setting is that of Ipsen and Skoulakis \cite{IS} and Agrawal \cite{A}. There are $n\ge2$ bidders with values $v_1\ge v_2\ge\dots\ge v_n\ge0$ on the grid $\{0,h,2h,\dots\}$, $h=1/k$, and $v_2>0$. Bidder $i$ bids a grid point $s_i\in[0,v_i]$. The price $r$ is the highest bid, ties are broken uniformly at random, and the winner $i$ gets $v_i-r$. A distribution of bid profiles is an \emph{$\eps$-CE} if no bidder $i$ can gain more than $\eps$ in expectation by any map from her bids to her bids. Its \emph{loss} is $v_2-\E[r]$. Put
+\[V(\eps)=\int_0^{v_2}\min\Bigl(1,\frac{\eps(v_1+v_2)}{(v_1-b)(v_2-b)}\Bigr)\,db .\]
+
+\begin{theorem}\label{up}
+Let $n\ge2$. In every $\eps$-CE, every grid point $b\le v_2-2h$ satisfies
+\[\Pr(r<b)\le\frac{\eps(v_1+v_2)}{(v_1-b)(v_2-b-h)},\]
+and the loss is at most $V(\eps)+2h$.
+\end{theorem}
+\begin{theorem}\label{low}
+Let $n=2$. For every $\eps\ge0$ there is an $\eps$-CE whose loss is at least $V(\eps)-3h$.
+\end{theorem}
+
+For $\eps\le v_1v_2/(v_1+v_2)$ let $u\in[0,v_2]$ solve $u(u+v_1-v_2)=\eps(v_1+v_2)$. If $v_1>v_2$ and $\eps>0$, then
+\[V(\eps)=u+\eps\,\frac{v_1+v_2}{v_1-v_2}\,\log\frac{v_2(u+v_1-v_2)}{u\,v_1},\qquad\text{so}\qquad V(\eps)\sim\frac{v_1+v_2}{v_1-v_2}\,\eps\log\frac1\eps\quad(\eps\to0).\]
+If $v_1=v_2$, then $V(\eps)=2\sqrt{2v_2\eps}-2\eps$, which is the known law for equal values \cite{A,C}. For $v_1>v_2$, Agrawal's upper bound is $O(1/k+\eps^{v_1/(v_1+v_2)})$, and he asks whether the exponent is attained. It is not. The loss itself is of order $\eps\log(1/\eps)$ when $1/k$ is small compared with $\eps\log(1/\eps)$; otherwise the grid can dominate.
+
+\begin{theorem}\label{many}
+Let $n\ge3$ and $v_2\ge2h$, and suppose $v_i\le\frac{(v_1-h)(v_2-2h)}{v_1+v_2-2h}$ for all $i\ge3$. Then for every $\eps\ge0$ there is an $\eps$-CE whose loss is at least $V(\eps)-5h$.
+\end{theorem}
+So for small $h$, bidders whose value is below about $v_1v_2/(v_1+v_2)$ do not change the law. For larger third values Theorem~\ref{up} still holds, but I do not know the exact loss. Its order is known for a fixed profile:
+
+\begin{theorem}\label{fixed}
+Fix $v_1\ge\dots\ge v_n$ with $v_2>0$, and let $t$ be the number of bidders with value $v_1$. For $0<\eps\le\eps_0$ let $L(\eps)$ be the $\limsup$ of the worst loss of an $\eps$-CE as $k\to\infty$ along grids that contain the values. Then
+\[L(\eps)=\Theta(\eps\log(1/\eps))\ \text{ if }t=1,\qquad L(\eps)=\Theta(\eps^{(t-1)/t})\ \text{ if }t\ge2,\]
+where $\eps_0$ and the constants depend on the profile.
+\end{theorem}
+
+\section{The upper bound}
+In this section and the next I count money in grid steps: $V_i=kv_i$, $E=k\eps$, and bids are integers. Then $h=1$.
+
+\begin{proof}[Proof of Theorem \ref{up}]
+Let $w_i$ be the probability, given the bids, that bidder $i$ wins, so $w_1+w_2\le1$. For an integer $j\le V_2$ let
+\begin{align*}
+a_j&=\E[w_1;\,r<j],& b_j&=\E[1-w_1;\,r<j],\\
+A_j&=\E[(j-r)w_1;\,r<j]=\textstyle\sum_{l\le j}a_l,& B_j&=\E[(j-r)(1-w_1);\,r<j]=\textstyle\sum_{l\le j}b_l .
+\end{align*}
+Suppose bidder $1$ raises all bids below $j$ to $j$. If $r<j$, she now wins and gets $V_1-j$ instead of $(V_1-r)w_1$. If $r\ge j$, she does not lose anything. The same holds for bidder $2$, and $w_2\le1-w_1$. Hence
+\begin{equation}\label{dev}
+(V_1-j)\,b_j\le E+A_j,\qquad (V_2-j)\,a_j\le E+B_j .
+\end{equation}
+Write $x=V_2-j$, $X=V_1-j$ and $S_j=(x-1)A_j+(X-1)B_j$. Since $A_j=A_{j-1}+a_j$ and $B_j=B_{j-1}+b_j$, we have $S_j=S_{j-1}+xa_j+Xb_j-A_j-B_j$, and the sum of the two bounds in \eqref{dev} gives $S_j\le S_{j-1}+2E$. So $S_j\le2Ej$.
+
+Now let $j\le V_2-2$, so $x\ge2$. Multiply the second bound in \eqref{dev} by $X$ and the first by $x$ and add. As $a_j+b_j=\Pr(r<j)$ and $X\ge x$,
+\begin{align*}
+xX\Pr(r<j)&\le E(x+X)+xA_j+XB_j=E(x+X)+S_j+(A_j+B_j)\\
+&\le E(V_1+V_2-2j)+2Ej+\frac{2Ej}{x-1}\le E(V_1+V_2)\,\frac{x}{x-1},
+\end{align*}
+where the last step uses $2j\le V_1+V_2$. This is the first claim.
+
+The loss is at most $\sum_{j=1}^{V_2}\Pr(r<j)$. Let $g(b)=\min(1,E(V_1+V_2)/((V_1-b)(V_2-b)))$, a nondecreasing function on $[0,V_2)$. For $j\le V_2-2$ the first claim gives $\Pr(r<j)\le g(j+1)\le\int_{j+1}^{j+2}g$. The two remaining terms are at most $1$. So the loss is at most $\int_0^{V_2}g+2$.
+\end{proof}
+
+\section{The lower bound}
+\begin{proof}[Proof of Theorem \ref{low}]
+If $V_2=1$ there is nothing to prove, because $V(\eps)\le v_2=h$. Let $V_2\ge2$. For $W\in\{V_1,V_2\}$ put $p_j(W)=W/(W-j)$ and
+\[\varphi_0(W)=\varphi_1(W)=p_1(W),\qquad\varphi_j(W)=2p_j(W)-\varphi_{j-1}(W).\]
+As $p_j$ is convex in $j$, induction gives $p_j\le\varphi_j\le p_{j+1}$ for $1\le j\le V_2-1$ (the upper bound is needed only for $j+1<W$ and is void otherwise), so $\varphi$ is nondecreasing in $j$.
+
+\emph{The family.} Let $1\le m\le V_2-1$ and $c_i=1/\varphi_m(V_i)$. The two bids are independent, with distribution functions
+\begin{align*}
+\text{bidder 1:}&\quad F_0=\tfrac{2V_2}{V_1+V_2}\,c_2,\quad F_j=c_2\,\varphi_j(V_2)\ (1\le j\le m);\\
+\text{bidder 2:}&\quad H_j=c_1\,\varphi_j(V_1)\ (0\le j\le m).
+\end{align*}
+Both reach $1$ at $m$. Bidder $2$ never bids $1$, since $H_0=H_1$. A bid $a\ge1$ gives bidder $1$ the amount $(V_1-a)\frac{H_{a-1}+H_a}2=c_1V_1$ if $a\le m$, and at most $V_1-m-1\le c_1V_1$ if $a>m$. In the same way every bid $2,\dots,m$ gives bidder $2$ the amount $c_2V_2$, and the bid $1$ and the bids above $m$ give at most that. So only the bid $0$ has regret. It gives bidder $1$ the amount $V_1H_0/2$ and bidder $2$ the amount $V_2F_0/2$. With $\kappa_m=c_1c_2V_1V_2$ the total regrets are
+\begin{align*}
+F_0\bigl(c_1V_1-\tfrac12V_1H_0\bigr)&=\frac{\kappa_m(V_1-2)}{(V_1-1)(V_1+V_2)},\\
+H_0\bigl(c_2V_2-\tfrac12V_2F_0\bigr)&=\frac{\kappa_mV_1}{(V_1-1)(V_1+V_2)} .
+\end{align*}
+So this is an $\eps$-CE as soon as $\kappa_m\le\kappa^*:=E(V_1+V_2)(1-1/V_1)$. The probability that the price is at most $j$ is $F_jH_j$. It is $1$ for $j\ge m$ and at least $\kappa_m/((V_1-j)(V_2-j))$ for $1\le j<m$. The loss is $\sum_{j=0}^{V_2-1}F_jH_j$.
+
+\emph{All $\eps$.} For $m=V_2$ take instead the exact equilibrium with bids $(V_2,V_2-1)$, or $(V_2,V_2)$ if $V_1=V_2$, and put $\kappa_{V_2}=0$. If $\kappa^*\ge\kappa_1$, use $m=1$; the loss is at least $V_2-1$. Otherwise $\kappa^*=\lambda\kappa_m+(1-\lambda)\kappa_{m+1}$ for some $m$ with $1\le m<V_2$ and some $\lambda\in[0,1]$. The mixture of the two distributions with weights $\lambda$ and $1-\lambda$ is an $\eps$-CE, since the regret is convex in the distribution. In both cases, leaving out the terms $j=0$ and $j=m$, we get
+\[\text{loss}\ \ge\ \sum_{j=1}^{V_2-1}g^*(j)-1,\qquad g^*(b)=\min\Bigl(1,\frac{\kappa^*}{(V_1-b)(V_2-b)}\Bigr).\]
+As $g^*$ is nondecreasing and at most $1$, the sum is at least $\int_0^{V_2}g^*-1$. Finally $g^*\ge(1-1/V_1)g$, and $\int_0^{V_2}g\le V_2\le V_1$, so $\int g^*\ge\int g-1$. Altogether the loss is at least $\int_0^{V_2}g-3$.
+\end{proof}
+The members of the family are products, so they are approximate Nash equilibria. The mixture used for general $\eps$ is only a correlated equilibrium.
+
+\begin{proof}[Proof of Theorem \ref{many}]
+Take the $\eps$-CE of Theorem~\ref{low} for the values $W_1=V_1-1$ and $W_2=V_2-1$, raise both bids by $1$, and let all others bid $0$. Bidders $1$ and $2$ have the same payoffs as before, and the new bid $0$ always loses. Let $r'$ be the old price. The new price is $r'+1$. Suppose a bidder with value $v\le W_1(W_2-1)/(W_1+W_2)$ (in grid steps) deviates to a bid $b<v$. She can win only if $r'<b$, so she gains at most $(v-b)\Pr(r'<b)$. Here $b\le W_2-2$, because $v\le W_2-1$. Theorem~\ref{up} bounds the gain by $E$, since
+\[(W_1-b)(W_2-b-1)-(v-b)(W_1+W_2)=W_1(W_2-1)-v(W_1+W_2)+b+b^2\ge0 .\]
+The loss in the new auction equals the old one, which is at least the integral for $(W_1,W_2)$ minus $3$. Replacing $(W_1,W_2)$ by $(V_1,V_2)$ in the integral costs at most $2$.
+\end{proof}
+
+\section{Every fixed profile}
+\begin{proof}[Proof of Theorem \ref{fixed}]
+\emph{Upper bounds.} For $t=1$ use Theorem~\ref{up} and the asymptotics of $V$. For $t\ge2$ this is Agrawal's upper bound \cite[Theorem 4]{A}.
+
+\emph{Lower bounds.} I describe equilibria with continuous bids and an atom at $0$. For fixed $\eps$ their distribution functions are Lipschitz above $0$. Rounding all bids down to the grid therefore changes payoffs, regrets and loss by $O_\eps(h)$, which is harmless as $h\to0$. Write $x=v_2-b$.
+
+\emph{Case $t=1$.} Let $D=v_1-v_2>0$, let $s\ge1$ bidders have value $v_2$, and let $0<u<v_2$. The bidders with value below $v_2$ bid $0$. On $0\le b\le v_2-u$ the others have the distribution functions
+\[H(b)=\Bigl(\frac{D+u}{D+x}\Bigr)^{1/s}\ \text{(value $v_2$)},\qquad F(b)=\frac{u}{x\,H(b)^{s-1}}\ \text{(bidder 1)} .\]
+Both are nondecreasing in $b$ and equal $1$ at $x=u$. A bid $b\in(0,v_2-u]$ gives bidder $1$ the amount $(D+x)H^s=D+u$, and gives a bidder with value $v_2$ the amount $xFH^{s-1}=u$. Higher bids give less. So only the bid $0$ has regret: at most $u$ for value $v_2$, and at most $F(0)(D+u)\le uv_1/v_2$ for bidder $1$. The price is at most $b$ with probability $FH^s=uH/x\le u/x$, so a bidder with a lower value gains at most $x\cdot u/x=u$. All regrets are at most $uv_1/v_2$. The loss is
+\[\int_0^{v_2}\Pr(r\le b)\,db\ \ge\ \int_u^{v_2}\frac{u}{x}\Bigl(\frac{D}{v_1}\Bigr)^{1/s}dx=\Bigl(\frac{D}{v_1}\Bigr)^{1/s}u\log\frac{v_2}{u} .\]
+Take $u$ equal to a small constant times $\eps$.
+
+\emph{Case $t\ge2$.} The top bidders use Agrawal's symmetric family $H(b)=(c/x)^{1/(t-1)}$ for $c\le x\le v_1$, and the others bid $0$. A bid in $(0,v_1-c]$ gives a top bidder $xH^{t-1}=c$, so her regret is at most $cH(0)=O(c^{t/(t-1)})$. A bidder with value $v_1-\gamma<v_1$ can only gain when $x>\gamma$, and then gains at most $xH^t=c^{t/(t-1)}x^{-1/(t-1)}\le c^{t/(t-1)}\gamma^{-1/(t-1)}$. The loss is at least $\int_{0}^{c}dx=c$. Take $c$ equal to a small constant times $\eps^{(t-1)/t}$.
+\end{proof}
+
+\section{Remarks}
+\emph{What is new.} The deviations in \eqref{dev} are those of Agrawal \cite{A} and Chemla \cite{C}, and the case $v_1=v_2$ is due to them. The new parts are the second combination of the two bounds, which gives the pointwise estimate of the price distribution, the equilibria for unequal values with the split atom at the lowest bids, and Theorems~\ref{many} and~\ref{fixed}.
+
+\emph{Formal proof.} Theorems \ref{up}, \ref{low} and \ref{many}, the closed forms of $V$ and its asymptotics are also proved in Lean~4 with Mathlib. Theorem~\ref{fixed} is not formalized.
+
+\emph{Open.} The exact loss when a third value is above $v_1v_2/(v_1+v_2)$, and bounds that are uniform in all the values, remain open.
+
+\paragraph{Acknowledgement.} I used Claude (Anthropic) extensively for the proofs, the programs and the writing.
+
+\begin{thebibliography}{9}
+\bibitem{A} S. Agrawal. Square-root revenue loss of approximate correlated equilibria in first-price auctions. arXiv:2612.32572, 2026.
+\bibitem{C} M. Chemla. A square-root revenue shortfall in first-price auctions. arXiv:2612.11418, 2026.
+\bibitem{IS} A. B. Ipsen, S. Skoulakis. Revenue guarantees of no-swap-regret dynamics in first price auctions. ICML 2026, PMLR 306, 49800--49821.
+\end{thebibliography}
+\end{document}
